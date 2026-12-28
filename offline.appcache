@@ -1,0 +1,15 @@
+CACHE MANIFEST
+# version 1 (para iOS 9 y 10)
+CACHE:
+index.html
+compat.js
+juego.js
+pixel.woff
+barlow.woff
+barlow-b.woff
+barlow-c.woff
+icono-180.png
+icono-512.png
+manifest.json
+NETWORK:
+*

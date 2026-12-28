@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es-AR" manifest="offline.appcache"><head><meta charset="utf-8"><title>Caja Fija</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Caja Fija"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icono-180.png"><link rel="icon" href="icono-180.png"><link rel="manifest" href="manifest.json">
+<style>
+@font-face{font-family:Pixel;src:url(pixel.woff) format("woff")}@font-face{font-family:Barlow;src:url(barlow.woff) format("woff")}@font-face{font-family:Barlow;font-weight:600;src:url(barlow-b.woff) format("woff")}@font-face{font-family:BarlowC;src:url(barlow-c.woff) format("woff")}
+*{box-sizing:border-box;-webkit-tap-highlight-color:rgba(0,0,0,0)}
+html{-webkit-text-size-adjust:100%}body{margin:0;background:#b3155f;color:#0c2430;font:16px/1.4 Barlow,Helvetica,Arial,sans-serif}
+h1,h2,h3{font-family:Pixel,Menlo,monospace;line-height:1.05;margin:0}
+.w{max-width:1366px;margin:0 auto;padding:0 12px}
+button,select,input{font:inherit;color:#0c2430;background:#fff;border:1px solid #cfdbe0;border-radius:8px;min-height:44px;padding:8px 12px;margin:0;-webkit-appearance:none}
+select{padding-right:26px;background:#fff url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23888'/%3E%3C/svg%3E") no-repeat right 9px center;background-size:10px 6px}
+button{font-weight:600}button.go{background:#ffe14d;border-color:#ffe14d;color:#33103f}button:disabled{opacity:.45}
+.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px}
+.row{margin:0 -4px}.row>button,.row>select{margin:4px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:right;padding:7px;border-bottom:1px solid #cfdbe0}th:first-child,td:first-child{text-align:left}th{color:#4b626d;font-weight:400}
+#cab{color:#fff;padding-top:8px;padding-bottom:8px}#cab h1{font-size:32px;float:left;padding-top:8px}.bot{text-align:right}.bot button,.bot select{background-color:#7d0c47;color:#fff;border-color:#7d0c47;margin:2px 0 2px 4px;font-size:15px}
+.caja{height:42px;border-radius:8px;overflow:hidden;margin-top:6px;background:#7d0c47;clear:both;white-space:nowrap;font-size:0}
+.caja div{display:inline-block;vertical-align:top;height:42px;overflow:hidden;padding:2px 8px;color:#fff;font-size:13px;line-height:1.3}.caja b{display:block;font-size:16px;font-weight:600}.caja .b{background:#ffe14d;color:#33103f}
+#cap,#off{font-size:14px;margin:4px 0 0}#off{font-weight:600}
+.ancho{display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start}#izq{position:relative;-webkit-flex:none;flex:none;margin-bottom:12px}
+#board{position:absolute;top:0;left:0;width:100%;height:100%;background:#7d0c47;border:4px solid #7d0c47;border-radius:10px}
+.cel{position:absolute;padding:1px}.t{position:relative;display:block;width:100%;height:100%;min-height:0;border:0;border-radius:3px;padding:0;overflow:hidden;background:#fff;text-align:center;font:600 1em/1 BarlowC,"Helvetica Neue",Arial,sans-serif}
+.t i{display:block;position:absolute;top:0;left:0;right:0;height:22%;font-style:normal;white-space:nowrap}.t i.ob{height:34%}.t i svg{display:inline-block;height:88%;width:22%;margin-top:2%}.t i svg.ho{width:60%}
+.t span{position:absolute;top:25%;left:1px;right:1px;font-size:1.75em}.t i.ob+span{top:37%}.t small{position:absolute;left:0;right:0;bottom:7px;font-size:1.65em;color:#4b626d}
+.t.x{background:#ffe14d;color:#33103f}.t.x span{top:50%;font-size:1.95em;-webkit-transform:translateY(-50%);transform:translateY(-50%)}.t.h{opacity:.55}.t.now{outline:3px solid #ffe14d;outline-offset:-3px}
+.tk{position:absolute;left:0;right:0;bottom:10%;font-size:0}.tk svg{width:22px;height:22px;margin:0 1px}
+.fly{position:absolute;top:0;left:0;z-index:5;width:34px;height:34px;-webkit-transition:-webkit-transform .05s linear;transition:transform .05s linear}.fly svg{display:block;width:34px;height:34px}
+.mid{position:absolute;left:12.5%;top:12.5%;width:75%;height:75%;overflow:hidden;background:#7de8d8;border-radius:4px}.mid>svg{position:absolute;top:0;left:0;width:100%;height:100%}
+.hero{position:absolute;left:21%;bottom:41%;width:20%;height:20%}.hero svg{display:block;width:100%;height:100%;-webkit-animation:hop .45s steps(6);animation:hop .45s steps(6)}@-webkit-keyframes hop{40%{-webkit-transform:translateY(-55%)}}@keyframes hop{40%{transform:translateY(-55%)}}
+.in{position:absolute;top:0;left:0;right:0;padding:4% 6%;text-align:center}.in h2{font-size:4.8em}.in p{margin:0;font-size:2.2em;font-weight:600}.dice{height:9em;margin:1em 0}.dice svg{width:8.6em;height:8.6em;margin:0 .6em}
+#acc h2{font-size:25px;margin-bottom:4px}#acc p{margin:0 0 8px}
+.pl{position:relative;padding:8px 4px 8px 48px;border-bottom:1px solid #cfdbe0;min-height:56px}.pl:last-child{border:0}.pl>svg{position:absolute;left:4px;top:10px;width:36px;height:36px}.pl>b{font-size:18px;font-weight:600}.ef{float:right;font:600 23px/1.1 BarlowC,Arial,sans-serif}.pl.on{background:#fff6c4;border-radius:8px}.pl.dead{opacity:.5}
+.pr{clear:both}.pr button{min-height:32px;min-width:32px;padding:0 6px;margin:2px 3px 2px 0;border:0;border-radius:4px;color:#fff;font-size:14px}.pr button.m{background-image:repeating-linear-gradient(135deg,transparent 0,transparent 4px,rgba(0,0,0,.45) 4px,rgba(0,0,0,.45) 7px)}
+#log{height:170px;overflow-y:auto;-webkit-overflow-scrolling:touch;font-size:15px}#log div{padding:3px 0}#log .r{color:#4b626d}#log .q,#log .x{font-weight:600;color:#b3261e}
+#pla{display:none;background:#fff;padding:20px 0 40px}#pla h2{font-size:30px}#pla h3{font-size:22px;margin:26px 0 8px}#pla p{max-width:70ch;margin:6px 0}#ok{font:600 21px/1.2 BarlowC,Arial,sans-serif;background:#ffe14d;padding:12px 14px;border-radius:8px;margin:12px 0}#ch{height:320px;overflow:hidden}
+.two:after,.f:after{content:"";display:table;clear:both}.two>*{float:left;width:48%;margin-right:4%}.two>*:nth-child(2n){margin-right:0}.two>*:nth-child(2n+1){clear:left}
+.bar{display:-webkit-flex;display:flex;padding:6px 0}.bar span{width:140px;-webkit-flex:none;flex:none}.bar u{display:block;height:20px;background:#ffe14d;-webkit-flex:0 1 auto;flex:0 1 auto;min-width:2px}.bar b{margin-left:10px;font-weight:600}
+#velo{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(40,4,24,.75);overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:20;padding:24px 12px}#dlg{max-width:620px;margin:0 auto;background:#fff;border-radius:14px;padding:20px;overflow:hidden}#dlg h2{font-size:28px;margin-bottom:10px}
+label{display:block;font-size:14px;color:#4b626d}label input,label select{display:block;width:100%;font-size:16px;margin-top:3px}.f{margin:10px -5px}.f>label{float:left;width:33.33%;padding:5px}.f.dos>label{width:50%}
+.ck{color:#0c2430;font-size:16px;line-height:24px;padding:7px 0}.ck input{display:inline-block;-webkit-appearance:checkbox;width:22px;height:22px;min-height:0;padding:0;margin:0 8px 0 0;vertical-align:middle}.ck span{display:inline-block;margin-right:6px}#tx{width:100%;height:300px;font:13px/1.4 Menlo,monospace;margin:8px 0}
+@media(max-width:600px){.two>*{float:none;width:100%}#cab h1{float:none}.bot{text-align:left}.t span{display:none}.t.x span{display:block;font-size:2.2em}.t small{font-size:2.2em;bottom:5px}.f>label{width:50%}}
+</style></head><body>
+<header class="w" id="cab"><h1>Caja Fija</h1><div class="bot"><select id="vel"><option value="900">Máquinas: normal</option><option value="200">Máquinas: rápido</option><option value="0">Máquinas: al instante</option><option value="-1">Máquinas: en pausa</option></select><button id="son">Sonido: no</button><button id="undo">Deshacer</button><button id="vp">Ver planilla</button><button id="nueva">Nueva partida</button></div>
+<div class="caja" id="caja"></div><p id="cap"></p><p id="off">Todavía no está guardada para usar sin internet.</p></header>
+<main class="w main" id="main"><div id="izq"><div id="board"></div></div><div id="der"><section class="card" id="acc"></section><section class="card" id="pls"></section><section class="card"><div id="log"></div></section></div></main>
+<section id="pla"><div class="w"><h2>Planilla de la partida</h2><div id="ok"></div>
+<h3>Efectivo turno a turno</h3><div id="ch"></div>
+<div class="two"><div><h3>Impuesto a los alquileres</h3><div id="tax"></div></div><div><h3>Liquidez del banco</h3><div id="liq"></div></div></div>
+<h3>Situación por jugador</h3><div class="scroll" id="tab"></div>
+<h3>Partidas terminadas</h3><p id="dx"></p><div class="scroll" id="old"></div>
+<h3>Libro de movimientos</h3><div class="row"><button id="cp">Copiar todos los movimientos</button><button id="ci">Copiar log completo</button><span id="cm" role="status"></span></div><div class="scroll" id="led"></div>
+<h3>Reglas de esta versión</h3><div class="two" id="reg"></div></div></section>
+<div id="velo"><div id="dlg"></div></div>
+<script>window.onerror=function(m,f,l){var d=document.createElement('p');d.style.cssText='position:fixed;bottom:0;left:0;right:0;margin:0;padding:10px;background:#fff;color:#b3261e;z-index:99';d.textContent='Error: '+m+' (línea '+l+')';document.body.appendChild(d)};</script>
+<script src="compat.js"></script><script src="juego.js"></script></body></html>
